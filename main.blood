@@ -27,7 +27,32 @@ const FOX: str = r#" ░░
 
 pub fn fox() -> str { FOX }
 
-pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+pub fn bubble(text: str) -> str {
+    let width = text.len() + 2
+    let out = " "
+    let i = 0
+    while i < width {
+        out.push("_")
+        i += 1
+    }
+    out.push("\n< ")
+    out.push(text)
+    out.push(" >\n ")
+    let j = 0
+    while j < width {
+        out.push("-")
+        j += 1
+    }
+    out.push("\n         \\\n          \\\n           \\\n")
+    out
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    let args = std.os.args()
+    if args.len() > 0 {
+        let text = std.text.join(args, " ")
+        std.sys.Stdio.write_out(bubble(text))?
+    }
     std.sys.Stdio.write_out(fox())?
 }
 
@@ -38,4 +63,19 @@ test "embeds the 42x24 fox artwork" {
     assert art.starts_with(" ░░\n")
     assert art.ends_with("▒████▒\n")
     assert art.contains("████")
+}
+
+test "bubble sizes from the message length" {
+    let hello = bubble("hello").lines()
+    assert hello.len() == 6
+    assert hello[0] == " _______"
+    assert hello[1] == "< hello >"
+    assert hello[2] == " -------"
+    assert hello[3] == "         \\"
+    assert hello[4] == "          \\"
+    assert hello[5] == "           \\"
+    let hi = bubble("hi").lines()
+    assert hi[0] == " ____"
+    assert hi[1] == "< hi >"
+    assert hi[2] == " ----"
 }
