@@ -25,16 +25,16 @@
 
 ## Current behaviour (v0.0.3)
 
-Running `foxsay "hello"` prints a one-line speech bubble sized to the message, followed by the three-slash tail, a blank line, the 42-column fox, a blank line, the tagline, and a trailing blank line. Multiple arguments are joined with spaces. Running `foxsay` with no arguments prints the fox and the same blank-line spacing around the tagline (with no leading blank line).
+Running `foxsay "hello"` prints a blank line, then a one-line speech bubble sized to the message, followed directly by the three-slash tail and the 42-column fox, then a blank line, the tagline, and a trailing blank line. Multiple arguments are joined with spaces. Running `foxsay` with no arguments prints the fox and the same blank-line spacing around the tagline (with no leading blank line).
 
 ```text
+
  _________________________________________
 < text text text text text text text text >
  -----------------------------------------
          \
           \
            \
-
         [fox below]
 
 The fox knows many things. The cow only knows moo.
