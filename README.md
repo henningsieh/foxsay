@@ -2,9 +2,9 @@
 
 **A Cowsay-style speech-bubble CLI written in [Blood](https://github.com/anomalyco/blood) — built as a learning and testing project.**
 
-`foxsay` is a derivative/variant of the classic [`cowsay`](https://en.wikipedia.org/wiki/Cowsay): it takes a message, wraps it in an ASCII speech bubble, and prints it alongside an ASCII fox.
+`foxsay` is a derivative/variant of the classic [`cowsay`](https://en.wikipedia.org/wiki/Cowsay): the goal is a CLI that takes a message, wraps it in an ASCII speech bubble, and prints it alongside an ASCII fox.
 
-> **Status:** early scaffold. The repository currently contains the mascot artwork and project documentation; the Blood implementation is the next step.
+> **Status:** v0.0.1 proof of concept. Running `foxsay` now prints the embedded ASCII fox to standard output; a Cowsay-style message bubble is next.
 
 ## Why this exists
 
@@ -14,8 +14,27 @@
 
 ## Current contents
 
-- `assets/fox.txt` — the ASCII fox artwork used as the mascot.
+- `assets/fox.txt` — the canonical ASCII fox artwork; its contents are embedded in `main.blood` and compiled into the binary.
+- `main.blood` — the Blood implementation; v0.0.1 prints the fox.
+- `package.blood` — package manifest (`version: "0.0.1"`).
+- `LICENSE` — MIT.
 - `README.md` — this description.
+
+## Current behaviour (v0.0.1)
+
+Running `foxsay` with no arguments prints the full ASCII fox to stdout and exits 0. It does not yet accept a message, draw a speech bubble, or read options.
+
+From the repository root:
+
+```sh
+blood test
+blood check
+blood lint
+blood build --release -o foxsay
+./foxsay
+```
+
+Prebuilt release binaries are attached to [GitHub Releases](https://github.com/henningsieh/foxsay/releases) and require neither Blood nor Clang.
 
 ## Planned behaviour
 
@@ -25,7 +44,7 @@
 - Options for bubble width and alternative fox artwork.
 - Tests covering wrapping, bubble layout, input handling, and errors, using Blood's built-in test runner.
 
-## Requirements (when the implementation lands)
+## Requirements
 
 **To build from source**
 
@@ -37,10 +56,13 @@
 - No Blood or Clang installation is required. A native Linux x86-64 binary runs on a compatible Linux system with glibc, like any normal executable.
 - A WebAssembly build runs in a modern browser without installing Blood.
 
-
 ## Credits
 
 - [`cowsay`](https://en.wikipedia.org/wiki/Cowsay) by Tony Monroe — the original idea and format.
 - [Blood](https://github.com/anomalyco/blood) by anomalyco — the language.
 
 `foxsay` is an independent learning project and is not affiliated with the original `cowsay`.
+
+## License
+
+[MIT](LICENSE) © 2026 Henning Sieh
