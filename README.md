@@ -4,7 +4,7 @@
 
 `foxsay` is a derivative/variant of the classic [`cowsay`](https://en.wikipedia.org/wiki/Cowsay): the goal is a CLI that takes a message, wraps it in an ASCII speech bubble, and prints it alongside an ASCII fox.
 
-> **Status:** v0.0.2 proof of concept. Running `foxsay` now prints the embedded smaller ASCII fox to standard output with no leading blank line; a Cowsay-style message bubble is next.
+> **Status:** v0.0.3 proof of concept. Running `foxsay "message"` now prints a speech bubble above the embedded smaller fox; no arguments still prints just the fox. Word wrapping and stdin are next.
 
 ## Why this exists
 
@@ -14,16 +14,28 @@
 
 ## Current contents
 
-- `assets/fox_42×24.txt` — the smaller ASCII fox used by v0.0.2 (23 artwork lines, max 42 columns); embedded in `main.blood` and compiled into the binary.
+- `assets/fox_42×24.txt` — the smaller ASCII fox used by v0.0.3 (23 artwork lines, max 42 columns); embedded in `main.blood` and compiled into the binary.
 - `assets/fox.txt` — the original full-size ASCII fox artwork, kept for reference.
-- `main.blood` — the Blood implementation; v0.0.2 prints the smaller fox.
-- `package.blood` — package manifest (`version: "0.0.2"`).
+- `main.blood` — the Blood implementation; v0.0.3 prints a bubble and the smaller fox.
+- `package.blood` — package manifest (`version: "0.0.3"`).
 - `LICENSE` — MIT.
 - `README.md` — this description.
 
-## Current behaviour (v0.0.2)
+## Current behaviour (v0.0.3)
 
-Running `foxsay` with no arguments prints the smaller ASCII fox to stdout starting on the first line (23 artwork lines, max 42 columns) and exits 0. It does not yet accept a message, draw a speech bubble, or read options.
+Running `foxsay "hello"` prints a one-line speech bubble sized to the message, followed by the three-slash tail and the 42-column fox. Multiple arguments are joined with spaces. Running `foxsay` with no arguments prints the fox only.
+
+```text
+ _________________________________________
+< text text text text text text text text >
+ -----------------------------------------
+         \
+          \
+           \
+        [fox below]
+```
+
+The bubble has one leading space plus `text.len() + 2` underscores/dashes on its top and bottom lines, with `< ` and ` >` around the text. Message text is not wrapped yet; stdin and options are still planned.
 
 From the repository root:
 
@@ -39,9 +51,8 @@ Prebuilt release binaries are attached to [GitHub Releases](https://github.com/h
 
 ## Planned behaviour
 
-- `foxsay [TEXT...]`, or text supplied on stdin.
-- Word-wrap the message into an ASCII speech bubble (default width 40).
-- Draw a fox from `assets/` underneath the bubble.
+- Text supplied on stdin when no arguments are given.
+- Word-wrap long messages into a multi-line speech bubble (default width 40).
 - Options for bubble width and alternative fox artwork.
 - Tests covering wrapping, bubble layout, input handling, and errors, using Blood's built-in test runner.
 
