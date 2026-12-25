@@ -1,0 +1,5 @@
+Package {
+    name: "foxsay"
+    version: "0.0.1"
+    entry: "foxsay.main"
+}
