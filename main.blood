@@ -1,7 +1,6 @@
 namespace foxsay
 
-const FOX: str = r#"
- ░░
+const FOX: str = r#" ░░
 █▓▓▒▒▒▒              ▒▒▓▓▓▓▓█
 █▓▓▒█▓▓▓▒▒  ▒▒▒▒   ▒▓▓▓▓██▓█▓▒
 █▓▓▒▒▓██▒▒▒▒░░░░▒▒▒░░▒▓▓▒▒▓█▓▓
@@ -34,9 +33,9 @@ pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
 
 test "embeds the 42x24 fox artwork" {
     let art = fox()
-    assert art.lines().len() == 24
-    assert art.len() == 1910
-    assert art.starts_with("\n ░░\n")
+    assert art.lines().len() == 23
+    assert art.len() == 1909
+    assert art.starts_with(" ░░\n")
     assert art.ends_with("▒████▒\n")
     assert art.contains("████")
 }
