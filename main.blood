@@ -25,7 +25,7 @@ const FOX: str = r#" ░░
        ▒█████▒    ▒█████▒▒ ▒████▒
 "#
 
-const TAGLINE: str = "The fox knows many things. The cow only knows moo.\n"
+const TAGLINE: str = "> The fox knows many things. The cow only knows moo.\n"
 
 pub fn fox() -> str { FOX }
 
@@ -119,5 +119,5 @@ test "tail lines and fox stand" {
 }
 
 test "tagline text" {
-    assert tagline() == "The fox knows many things. The cow only knows moo.\n"
+    assert tagline() == "> The fox knows many things. The cow only knows moo.\n"
 }
