@@ -25,7 +25,11 @@ const FOX: str = r#" ░░
        ▒█████▒    ▒█████▒▒ ▒████▒
 "#
 
+const TAGLINE: str = "The fox knows many things. The cow only knows moo.\n"
+
 pub fn fox() -> str { FOX }
+
+pub fn tagline() -> str { TAGLINE }
 
 pub fn bubble(text: str) -> str {
     let width = text.len() + 2
@@ -54,6 +58,7 @@ pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
         std.sys.Stdio.write_out(bubble(text))?
     }
     std.sys.Stdio.write_out(fox())?
+    std.sys.Stdio.write_out(tagline())?
 }
 
 test "embeds the 42x24 fox artwork" {
@@ -78,4 +83,8 @@ test "bubble sizes from the message length" {
     assert hi[0] == " ____"
     assert hi[1] == "< hi >"
     assert hi[2] == " ----"
+}
+
+test "tagline text" {
+    assert tagline() == "The fox knows many things. The cow only knows moo.\n"
 }

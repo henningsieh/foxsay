@@ -1,10 +1,12 @@
 # foxsay
 
+> **The fox knows many things. The cow only knows moo.**
+
 **A Cowsay-style speech-bubble CLI written in [Blood](https://github.com/anomalyco/blood) — built as a learning and testing project.**
 
 `foxsay` is a derivative/variant of the classic [`cowsay`](https://en.wikipedia.org/wiki/Cowsay): the goal is a CLI that takes a message, wraps it in an ASCII speech bubble, and prints it alongside an ASCII fox.
 
-> **Status:** v0.0.3 proof of concept. Running `foxsay "message"` now prints a speech bubble above the embedded smaller fox; no arguments still prints just the fox. Word wrapping and stdin are next.
+> **Status:** v0.0.3 proof of concept. Running `foxsay "message"` now prints a speech bubble above the embedded smaller fox, with the tagline below it; no arguments prints the fox and tagline. Word wrapping and stdin are next.
 
 ## Why this exists
 
@@ -16,14 +18,14 @@
 
 - `assets/fox_42×24.txt` — the smaller ASCII fox used by v0.0.3 (23 artwork lines, max 42 columns); embedded in `main.blood` and compiled into the binary.
 - `assets/fox.txt` — the original full-size ASCII fox artwork, kept for reference.
-- `main.blood` — the Blood implementation; v0.0.3 prints a bubble and the smaller fox.
+- `main.blood` — the Blood implementation; v0.0.3 prints a bubble, the smaller fox, and the tagline.
 - `package.blood` — package manifest (`version: "0.0.3"`).
 - `LICENSE` — MIT.
 - `README.md` — this description.
 
 ## Current behaviour (v0.0.3)
 
-Running `foxsay "hello"` prints a one-line speech bubble sized to the message, followed by the three-slash tail and the 42-column fox. Multiple arguments are joined with spaces. Running `foxsay` with no arguments prints the fox only.
+Running `foxsay "hello"` prints a one-line speech bubble sized to the message, followed by the three-slash tail, the 42-column fox, and the tagline below it. Multiple arguments are joined with spaces. Running `foxsay` with no arguments prints the fox and tagline only.
 
 ```text
  _________________________________________
@@ -33,6 +35,7 @@ Running `foxsay "hello"` prints a one-line speech bubble sized to the message, f
           \
            \
         [fox below]
+The fox knows many things. The cow only knows moo.
 ```
 
 The bubble has one leading space plus `text.len() + 2` underscores/dashes on its top and bottom lines, with `< ` and ` >` around the text. Message text is not wrapped yet; stdin and options are still planned.
