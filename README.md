@@ -1,6 +1,6 @@
 # foxsay
 
-> **The fox knows many things. The cow only knows moo.**
+> The fox knows many things. The cow only knows moo.
 
 **A Cowsay-style speech-bubble CLI written in [Blood](https://github.com/anomalyco/blood) — built as a learning and testing project.**
 
@@ -25,7 +25,7 @@
 
 ## Current behaviour (v0.0.3)
 
-Running `foxsay "hello"` prints a one-line speech bubble sized to the message, followed by the three-slash tail, the 42-column fox, and the tagline below it. Multiple arguments are joined with spaces. Running `foxsay` with no arguments prints the fox and tagline only.
+Running `foxsay "hello"` prints a one-line speech bubble sized to the message, followed by the three-slash tail, a blank line, the 42-column fox, a blank line, the tagline, and a trailing blank line. Multiple arguments are joined with spaces. Running `foxsay` with no arguments prints the fox and the same blank-line spacing around the tagline (with no leading blank line).
 
 ```text
  _________________________________________
@@ -34,8 +34,11 @@ Running `foxsay "hello"` prints a one-line speech bubble sized to the message, f
          \
           \
            \
+
         [fox below]
+
 The fox knows many things. The cow only knows moo.
+
 ```
 
 The bubble has one leading space plus `text.len() + 2` underscores/dashes on its top and bottom lines, with `< ` and ` >` around the text. Message text is not wrapped yet; stdin and options are still planned.
