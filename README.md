@@ -25,10 +25,18 @@
 - Options for bubble width and alternative fox artwork.
 - Tests covering wrapping, bubble layout, input handling, and errors, using Blood's built-in test runner.
 
-## Requirements (once the implementation lands)
+## Requirements (when the implementation lands)
+
+**To build from source**
 
 - [Blood](https://github.com/anomalyco/blood) 0.0.22 or newer (Blood is pre-alpha; syntax may change).
 - Clang 16+.
+
+**To run a prebuilt release**
+
+- No Blood or Clang installation is required. A native Linux x86-64 binary runs on a compatible Linux system with glibc, like any normal executable.
+- A WebAssembly build runs in a modern browser without installing Blood.
+
 
 ## Credits
 
