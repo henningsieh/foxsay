@@ -53,7 +53,7 @@ Prebuilt release binaries are attached to [GitHub Releases](https://github.com/h
 
 **To run a prebuilt release**
 
-- No Blood or Clang installation is required. A native Linux x86-64 binary runs on a compatible Linux system with glibc, like any normal executable.
+- No Blood, Clang, or system glibc is required. The Linux x86-64 release asset is a statically linked (musl) ELF executable.
 - A WebAssembly build runs in a modern browser without installing Blood.
 
 ## Credits
